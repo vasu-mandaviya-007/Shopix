@@ -1,0 +1,59 @@
+########################################
+# Root .gitignore — backend (Django) + frontend (React/Vite)
+########################################
+
+# ---------- Environment files ----------
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# ---------- Python / Django (backend) ----------
+backend/__pycache__/
+backend/**/__pycache__/
+*.py[cod]
+*$py.class
+backend/venv/
+backend/env/
+backend/.venv/
+backend/*.sqlite3
+backend/db.sqlite3
+backend/staticfiles/
+backend/media/
+backend/*.log
+backend/celerybeat-schedule
+backend/celerybeat.pid
+instance/
+.pytest_cache/
+
+# Django migrations backup / cleanup helper artifacts
+backend/categories_backup.json
+
+# ---------- Node / React / Vite (frontend) ----------
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.vercel/
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# ---------- Editor / OS ----------
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---------- Misc project-specific ----------
+command.txt
+MIGRATION_NOTES.txt
+data.json
+open.bat
+start_dev.ps1
+start.ps1
+*.code-workspace
