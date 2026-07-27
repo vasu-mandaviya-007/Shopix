@@ -378,7 +378,7 @@ def get_product_listing(request, slug=None):
             return Response({"error": "Category not found"}, status=404)
 
         category_name = current_category.name
-        child_cat = children_map.get(current_category.id, [])
+        child_cat = children_map.get(current_category.uid, [])
         categories_to_fetch = [current_category] + get_all_descendants(
             current_category, children_map
         )

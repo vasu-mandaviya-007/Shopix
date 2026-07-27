@@ -57,3 +57,4 @@ open.bat
 start_dev.ps1
 start.ps1
 *.code-workspace
+old_env.env

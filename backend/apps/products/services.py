@@ -89,7 +89,7 @@ def resolve_filter_category(category, by_id=None):
     """
     if by_id is None:
         from .models import Category
-        by_id = {c.id: c for c in Category.objects.all()}
+        by_id = {c.uid: c for c in Category.objects.all()}
 
     node = category
     while node:
@@ -156,7 +156,7 @@ def get_all_descendants(category, children_map=None):
             children_map.setdefault(c.parent_id, []).append(c)
 
     descendants = []
-    for child in children_map.get(category.id, []):
+    for child in children_map.get(category.uid, []):
         descendants.append(child)
         descendants.extend(get_all_descendants(child, children_map))
     return descendants
