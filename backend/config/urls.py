@@ -12,9 +12,9 @@ from apps.products.models import ProductVariant
 def health_check(request):
     return JsonResponse({"status": "ok"}, status=200)
 
-admin.site.site_header = "Shopix Admin"
-admin.site.site_title = "Shopix Portal"
-admin.site.index_title = "Shopix Dashboard"
+admin.site.site_header = "Buyzo Admin"
+admin.site.site_title = "Buyzo Portal"
+admin.site.index_title = "Buyzo Dashboard"
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),

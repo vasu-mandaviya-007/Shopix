@@ -213,8 +213,8 @@ UNFOLD = {
     "STYLES": [
         lambda request: static("/css/dist/styles.css"),
     ],
-    "SITE_TITLE": "Shopix Admin",
-    "SITE_HEADER": "Shopix",
+    "SITE_TITLE": "Buyzo Admin",
+    "SITE_HEADER": "Buyzo",
     "SHOW_VIEW_ON_SITE": True,
     "HEADER_ACTIONS": [
         {
@@ -230,12 +230,12 @@ UNFOLD = {
     ],
     "SITE_URL": "/",
     "SITE_ICON": {
-        "light": lambda request: static("images/shopix_logo.png"),
-        "dark": lambda request: static("images/shopix_dark_logo.png"),
+        "light": lambda request: static("images/logo.png"),
+        "dark": lambda request: static("images/logo-dark.png"),
     },
     "SITE_LOGO": {
-        "light": lambda request: static("images/shopix_logo.png"),
-        "dark": lambda request: static("images/shopix_dark_logo.png"),
+        "light": lambda request: static("images/logo.png"),
+        "dark": lambda request: static("images/logo-dark.png"),
     },
     "SITE_DROPDOWN": [
         {
@@ -252,7 +252,7 @@ UNFOLD = {
             "rel": "icon",
             "sizes": "32x32",
             "type": "image/ico",
-            "href": lambda request: static("images/favicon.ico"),
+            "href": lambda request: static("images/favicon.png"),
         },
     ],
     "SIDEBAR": {

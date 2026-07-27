@@ -50,7 +50,7 @@ def send_order_update_email(order):
 
     html_message = f"""
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
-        <img style="display: block; margin: 0 auto; margin-bottom: 20px;" height="50px" src="https://res.cloudinary.com/dhdzriwzq/image/upload/q_auto/f_auto/v1775754635/shopix_logo_gvl0ea.png" />
+        <img style="display: block; margin: 0 auto; margin-bottom: 20px;" height="50px" src="https://res.cloudinary.com/dhdzriwzq/image/upload/v1785149472/logo_yvlhvr.png" />
         <h2 style="color: #1f2937;">Order Update 📦</h2>
         <p style="color: #4b5563; font-size: 16px;">Hi {order.user.first_name},</p>
         <p style="color: #4b5563; font-size: 16px;">The status of your order <strong>#{order.uid}</strong> has been updated.</p>
@@ -611,7 +611,7 @@ class OrderAdmin(ModelAdmin):
     def export_sales_report(self, request):
         response = HttpResponse(content_type="text/csv")
         response["Content-Disposition"] = (
-            'attachment; filename="shopix_financial_report.csv"'
+            'attachment; filename="buyzo_financial_report.csv"'
         )
         writer = csv.writer(response)
 

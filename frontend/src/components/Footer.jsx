@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import logo from "../assets/shopix_dark_logo.png"
+import logo from "../assets/logo-dark.png"
 import { Button } from "@mui/material";
 import useIsDesktop from "../hooks/useIsDesktop";
 
@@ -19,7 +19,7 @@ const Footer = () => {
 
                     {/* Brand & Newsletter Column */}
                     <div className="lg:col-span-3 space-y-4 md:space-y-6">
-                        <img src={logo} className="h-7 sm:h-8 md:h-10 w-auto" alt="Shopix Logo" />
+                        <img src={logo} className="h-7 sm:h-8 md:h-10 w-auto" alt="Buyzo Logo" />
 
                         <p className="text-sm md:text-base text-gray-300 max-w-sm">Get the latest tech deals and offers directly to your inbox.</p>
 
@@ -99,7 +99,7 @@ const Footer = () => {
                 {/* 🌟 FIX: Mobile pe center aligned, desktop pe between */}
                 <div className="max-w-7xl mx-auto mt-12 md:mt-16 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-5 md:gap-6">
                     <p className="text-gray-500 text-xs sm:text-sm order-2 md:order-1 text-center md:text-left">
-                        © 2026 Shopix. All rights reserved.
+                        © 2026 Buyzo. All rights reserved.
                     </p>
                     <div className="flex gap-6 order-1 md:order-2">
                         {/* X (Twitter) */}

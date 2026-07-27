@@ -1,0 +1,14 @@
+{
+    "name": "Buyzo",
+    "short_name": "Buyzo",
+    "icons": [
+        {
+            "src": "/favicon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#1976d2", 
+    "background_color": "#ffffff",
+    "display": "standalone"
+}

@@ -1,4 +1,3 @@
-
 import { BsArrowRight } from "react-icons/bs";
 import { IconButton, Button } from "@mui/material";
 import { HeartIcon, ShoppingCartIcon } from "lucide-react";
@@ -6,13 +5,14 @@ import React, { useState } from "react";
 import { IoSearchSharp } from "react-icons/io5";
 import { Link, useNavigate, NavLink } from "react-router-dom";
 
-import logo from "../assets/shopix_logo.png";
+import logo from "../assets/logo.png";
 import default_avatar from "../assets/default-avatar.png";
 import { useCartStore } from "../store/cartStore";
 import { useAuthStore } from "../store/authStore";
 import { FaHome } from "react-icons/fa";
 import { FaShop } from "react-icons/fa6";
 import { MdOutlineLocalShipping } from "react-icons/md";
+
 
 const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-2 text-sm font-medium transition-colors ${isActive
@@ -23,11 +23,14 @@ const navLinkClass = ({ isActive }) =>
 const Navbar = () => {
 
     const [search, setSearch] = useState("");
+    const [searchFocused, setSearchFocused] = useState(false);
 
     const cart = useCartStore((state) => state.cart);
     const user = useAuthStore((state) => state.user);
     const authLoading = useAuthStore((state) => state.authLoading);
     const navigate = useNavigate();
+
+    const cartCount = cart?.cart_items?.length || 0;
 
     const handleSearchChange = (e) => setSearch(e.target.value);
 
@@ -38,75 +41,105 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
 
-            <div className="container mx-auto px-3 sm:px-4 lg:px-10">
+        <header className="sticky top-0 z-50 font-['Inter',sans-serif]">
 
-                {/* ══════════ DESKTOP ROW — unchanged ══════════ */}
-                <div className="hidden lg:flex justify-between items-center gap-3 py-4">
+            <nav className="relative border px-3 sm:px-4 lg:px-12 border-black/6 bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_-14px_rgba(20,20,31,0.18)]">
 
-                    <Link to="/" className="flex items-center shrink-0">
-                        <img src={logo} className="h-10 w-auto" alt="Shopix Logo" />
+                <div className="flex justify-between items-center gap-2 lg:gap-4 px-3 lg:px-6 py-2 lg:py-3">
+
+                    <Link to="/" className="flex items-center shrink-0 transition-transform duration-200 lg:hover:scale-[1.03]">
+                        <img src={logo} className="h-7 lg:h-9.5 w-auto" alt="Buyzo Logo" />
                     </Link>
 
-                    <div className="flex-1 max-w-lg mx-8">
+                    <div className="flex-1 min-w-0 lg:max-w-md lg:mx-6">
+
                         <form onSubmit={handleSearch} className="w-full">
-                            <div className="relative">
+                            <div
+                                className={`relative flex items-center rounded-full bg-[#F5F4F9] transition-all duration-200 lg:border
+                                ${searchFocused ? "lg:border-primary-400 lg:ring-4 lg:ring-primary-100 lg:bg-white" : "lg:border-transparent"}`}
+                            >
+                                <IoSearchSharp className="ml-3 lg:ml-4 text-[#14141F]/40 text-base shrink-0" />
                                 <input
                                     type="text"
                                     name="q"
-                                    placeholder="Search products..."
-                                    className="w-full px-4 py-2 pl-10 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm text-sm"
+                                    placeholder="Search products, brands..."
+                                    className="w-full bg-transparent text-sm text-[#14141F] placeholder:text-[#14141F]/35 focus:outline-none pl-2 pr-3 py-2 lg:px-3 lg:py-2.5"
                                     value={search}
                                     onChange={handleSearchChange}
+                                    onFocus={() => setSearchFocused(true)}
+                                    onBlur={() => setSearchFocused(false)}
                                 />
-                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <IoSearchSharp className="text-gray-400 text-base" />
-                                </div>
-                                <button type="submit" className="absolute inset-y-0 right-0 pr-3 flex items-center" aria-label="Search">
-                                    <BsArrowRight className="text-gray-600 hover:text-blue-600 transition-colors text-lg" />
+                                <button
+                                    type="submit"
+                                    aria-label="Search"
+                                    className="hidden lg:flex mr-1.5 cursor-pointer items-center justify-center h-8 w-8 aspect-square rounded-full text-[#14141F]/50 hover:text-white hover:bg-primary-400 transition-colors duration-200"
+                                >
+                                    <BsArrowRight className="text-base" />
                                 </button>
                             </div>
                         </form>
+
                     </div>
 
-                    <div className="flex items-center gap-6 xl:gap-8 shrink-0">
+                    <div className="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
                         <NavLink to="/" end className={navLinkClass}>
-                            <FaHome size={16} /> Home
+                            <FaHome size={14} /> Home
                         </NavLink>
                         <NavLink to="/products/" className={navLinkClass}>
-                            <FaShop size={16} /> Shop
+                            <FaShop size={14} /> Shop
                         </NavLink>
                         {user && (
                             <NavLink to="/profile/orders" className={navLinkClass}>
-                                <MdOutlineLocalShipping size={17} /> Orders
+                                <MdOutlineLocalShipping size={15} /> Orders
                             </NavLink>
                         )}
                     </div>
 
-                    <div className="flex items-center gap-1 shrink-0">
-                        <IconButton onClick={() => navigate("/wishlist")} size="small" className="hover:bg-gray-100!" aria-label="Wishlist">
-                            <HeartIcon size={20} className="text-gray-700" />
+                    {/* structural divider — separates "browsing" from "account" actions */}
+                    <div className="hidden lg:block h-6 w-px bg-black/8 shrink-0" />
+
+                    <div className="hidden lg:flex items-center gap-1 shrink-0">
+                        <IconButton
+                            onClick={() => navigate("/wishlist")}
+                            size="small"
+                            className={"hover:bg-primary/10!"}
+                            aria-label="Wishlist"
+                        >
+                            <HeartIcon size={19} className="text-[#14141F]/70" />
                         </IconButton>
 
-                        <IconButton onClick={() => navigate("/cart")} size="small" className="relative hover:bg-gray-100!" aria-label="Cart">
-                            <ShoppingCartIcon size={20} className="text-gray-700" />
-                            {cart?.cart_items?.length > 0 && (
-                                <span className="absolute -top-0.5 -right-0.5 text-mobile-1 font-bold flex items-center justify-center rounded-full w-5 h-5 bg-red-500 text-white border-2 border-white leading-none">
-                                    {cart.cart_items.length}
+                        <IconButton
+                            onClick={() => navigate("/cart")}
+                            size="small"
+                            className={"relative hover:bg-primary/10!"}
+                            aria-label="Cart"
+                        >
+                            <ShoppingCartIcon size={19} className="text-[#14141F]/70" />
+                            {cartCount > 0 && (
+                                <span className="absolute -top-0.5 -right-0.5 text-mobile-1 font-bold flex items-center justify-center rounded-full min-w-4.5 h-4.5 px-0.75 bg-[#FF4D3D] text-white border-2 border-white leading-none animate-[pop_0.25s_ease-out]">
+                                    {cartCount}
                                 </span>
                             )}
                         </IconButton>
 
                         {user ? (
-                            <button onClick={() => navigate("/profile")} className="relative group cursor-pointer overflow-hidden rounded-full shrink-0 ml-1" aria-label="Go to profile">
+                            <button
+                                onClick={() => navigate("/profile")}
+                                className="relative group cursor-pointer overflow-hidden rounded-full shrink-0 ml-1.5 ring-2 ring-transparent hover:ring-primary/30 transition-all duration-200"
+                                aria-label="Go to profile"
+                            >
                                 <img src={user?.profile_pic || default_avatar} className="h-9 w-9 object-cover rounded-full" alt="Profile" />
-                                <span className="absolute border -skew-x-30 -translate-x-10 group-hover:translate-x-10 duration-500 w-4 h-12 z-10 bg-gray-200/40 -top-2 left-2" />
+                                <span className="absolute border -skew-x-30 -translate-x-10 group-hover:translate-x-10 duration-500 w-4 h-12 z-10 bg-white/40 -top-2 left-2" />
                             </button>
                         ) : authLoading ? (
-                            <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse" />
+                            <div className="h-9 w-9 rounded-full bg-black/5 animate-pulse ml-1.5" />
                         ) : (
-                            <Button onClick={() => navigate("/login")} variant="contained" className="rounded-full! shadow-none! capitalize! bg-gray-900! hover:bg-gray-800! text-sm! ml-1">
+                            <Button
+                                onClick={() => navigate("/login")}
+                                variant="contained"
+                                className="rounded-full! shadow-none! capitalize! bg-[#14141F]! hover:bg-primary! text-sm! ml-1.5! px-5! transition-colors! duration-200!"
+                            >
                                 Login
                             </Button>
                         )}
@@ -114,34 +147,10 @@ const Navbar = () => {
 
                 </div>
 
-                {/* ══════════ MOBILE ROW — Flipkart style: logo + full-width grey search pill ══════════ */}
-                <div className="flex lg:hidden items-center gap-2.5 py-2.5">
+            </nav>
 
-                    <Link to="/" className="flex items-center shrink-0">
-                        <img src={logo} className="h-7 w-auto" alt="Shopix Logo" />
-                    </Link>
-
-                    <form onSubmit={handleSearch} className="flex-1 min-w-0">
-                        <div className="relative">
-                            <IoSearchSharp className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-base pointer-events-none" />
-                            <input
-                                type="text"
-                                name="q"
-                                placeholder="Search for products, brands..."
-                                value={search}
-                                onChange={handleSearchChange}
-                                className="w-full bg-gray-100 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                            />
-                        </div>
-                    </form>
-
-                </div>
-
-            </div>
-
-        </nav>
+        </header>
     );
 };
 
 export default Navbar;
-

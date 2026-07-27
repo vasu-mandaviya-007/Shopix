@@ -32,7 +32,7 @@ def generate_order_invoice_pdf(order):
 
     # 3. PDF Generation
     response = HttpResponse(content_type="application/pdf")
-    response["Content-Disposition"] = f'attachment; filename="Shopix_Invoice_{order.uid}.pdf"'
+    response["Content-Disposition"] = f'attachment; filename="Buyzo_Invoice_{order.uid}.pdf"'
 
     pisa_status = pisa.CreatePDF(html, dest=response)
 

@@ -544,7 +544,7 @@ const OrderDetails = () => {
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Shopix_Invoice_${order_id}.pdf`;
+            a.download = `Buyzo_Invoice_${order_id}.pdf`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -600,7 +600,7 @@ const OrderDetails = () => {
 
     const timelineIdx = getTimelineState(order.status);
     const showPayBanner = order.status === 'Pending' && !order.is_paid;
-    const sellerName = order.seller_name || 'Shopix Retail';
+    const sellerName = order.seller_name || 'Buyzo Retail';
 
     const hiddenCount = Math.max((order?.items?.length || 0) - COLLAPSED_COUNT, 0);
     const visibleProducts = showMore ? order?.items : order?.items?.slice(0, COLLAPSED_COUNT);

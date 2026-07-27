@@ -92,7 +92,7 @@ const CheckoutSuccess = () => {
     const handleShare = async () => {
         const url = `${window.location.origin}/order_details/${orderData?.uid}`;
         const shareData = {
-            title: 'My Shopix Order',
+            title: 'My Buyzo Order',
             text: `My order #${orderData?.uid} is confirmed!`,
             url,
         };

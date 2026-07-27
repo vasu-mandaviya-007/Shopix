@@ -13,7 +13,7 @@ def send_otp_email(email, otp):
 
     html_content = render_to_string("email/otp_send_email.html", {
         'otp': otp,
-        'project_name': "Shopix"
+        'project_name': "Buyzo"
     })
 
     response = requests.post(
@@ -25,7 +25,7 @@ def send_otp_email(email, otp):
         },
         json={
             "sender": {
-                "name": "Shopix",
+                "name": "Buyzo",
                 "email": settings.EMAIL_HOST_USER,  # Brevo-verified sender email
             },
             "to": [{"email": email}],
@@ -57,7 +57,7 @@ def send_otp_email(email, otp):
 
 #     html_content = render_to_string("email/otp_send_email.html",{
 #         'otp' : otp,
-#         'project_name' : "Shopix"
+#         'project_name' : "Buyzo"
 #     })
 
 #     email_to_send = EmailMultiAlternatives(subject,'',from_email,[email])

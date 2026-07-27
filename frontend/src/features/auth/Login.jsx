@@ -11,12 +11,12 @@ import { useCartStore } from "../../store/cartStore.js";
 import { toast } from 'react-toastify'
 
 
-import logo from "../../assets/shopix_logo.png";
+import logo from "../../assets/logo.png";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { CustomOtpInput } from "./components/CustomOtpInput.jsx";
 
 const RESEND_SECONDS = 30;
-const APP_NAME = "Shopix";
+const APP_NAME = "Buyzo";
 
 const Login = () => {
 

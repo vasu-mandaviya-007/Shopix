@@ -109,7 +109,7 @@ const OAuthCallback = () => {
                     </p>
                     <p className="login-body text-sm text-(--muted) mt-1">
                         {stage === "verifying" && "Just a moment while we confirm your account..."}
-                        {stage === "done" && "Taking you to Shopix"}
+                        {stage === "done" && "Taking you to Buyzo"}
                         {stage === "error" && "Redirecting you back to login..."}
                     </p>
                 </div>
